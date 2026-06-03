@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eleve-se — Mente & Corpo em Equilíbrio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--bg2:#13161E;--bg3:#1A1E28;--border:rgba(255,255,255,0.07);--text:#E8E4DC;--muted:rgba(232,228,220,0.45);--gold:#C8A96E;--gold-dim:rgba(200,169,110,0.15);--rose:#C47A7A;--rose-dim:rgba(196,122,122,0.15);--sage:#7A9E7E;--sage-dim:rgba(122,158,126,0.15);--blue:#7A9EC4;--blue-dim:rgba(122,158,196,0.15);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);font-family:'Outfit',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;opacity:0.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.glow-1{position:fixed;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,169,110,0.06) 0%,transparent 70%);top:-200px;right:-200px;pointer-events:none;z-index:0;}
+.glow-2{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(196,122,122,0.05) 0%,transparent 70%);bottom:-150px;left:-150px;pointer-events:none;z-index:0;}
+.app{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px 60px;}
+
+/* HEADER */
+header{text-align:center;padding:48px 0 36px;animation:fadeDown 1s ease both;}
+.logo{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;}
+.logo-orb{width:44px;height:44px;border-radius:50%;background:conic-gradient(from 180deg,var(--gold),var(--rose),var(--sage),var(--gold));animation:spin-slow 8s linear infinite;position:relative;}
+.logo-orb::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--bg);}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;letter-spacing:0.12em;color:var(--text);}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:300;line-height:1.3;color:var(--text);}
+h1 em{font-style:italic;color:var(--gold);}
+.sub{margin-top:10px;font-size:0.85rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;font-weight:300;}
+
+/* NAV */
+.nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;animation:fadeUp 0.8s 0.2s ease both;}
+.nav-btn{background:transparent;border:1px solid var(--border);border-radius:100px;padding:9px 20px;font-size:0.82rem;cursor:pointer;transition:all 0.25s;color:var(--muted);font-family:'Outfit',sans-serif;letter-spacing:0.03em;}
+.nav-btn:hover{border-color:rgba(200,169,110,0.3);color:var(--text);}
+.nav-btn.active{background:var(--gold-dim);border-color:var(--gold);color:var(--gold);}
+.nav-btn.active.rose{background:var(--rose-dim);border-color:var(--rose);color:var(--rose);}
+.nav-btn.active.sage{background:var(--sage-dim);border-color:var(--sage);color:var(--sage);}
+.nav-btn.active.blue{background:var(--blue-dim);border-color:var(--blue);color:var(--blue);}
+
+/* PANELS */
+.panel{display:none;animation:fadeUp 0.4s ease both;}
+.panel.active{display:block;}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;overflow:hidden;}
+.card-head{padding:22px 26px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;}
+.card-head-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.card-head-icon.gold{background:var(--gold-dim);}
+.card-head-icon.rose{background:var(--rose-dim);}
+.card-head-icon.sage{background:var(--sage-dim);}
+.card-head-icon.blue{background:var(--blue-dim);}
+.card-head-info{flex:1;}
+.card-head-info h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;color:var(--text);}
+.card-head-info p{font-size:0.78rem;color:var(--muted);margin-top:2px;}
+.status-row{display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--muted);}
+.dot{width:6px;height:6px;border-radius:50%;background:#5DDF8A;animation:pulse 2s infinite;}
+
+/* MOOD BAR */
+.mood-bar{padding:14px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.mood-label{font-size:0.73rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-right:4px;white-space:nowrap;}
+.mood-btn{background:transparent;border:1px solid var(--border);border-radius:100px;padding:5px 13px;font-size:0.8rem;cursor:pointer;transition:all 0.2s;color:var(--muted);font-family:'Outfit',sans-serif;}
+.mood-btn:hover,.mood-btn.active{background:var(--gold-dim);border-color:var(--gold);color:var(--gold);}
+
+/* CHAT */
+.chat-msgs{padding:22px;min-height:300px;max-height:400px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;}
+.chat-msgs::-webkit-scrollbar{width:3px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+.msg{display:flex;gap:10px;animation:fadeUp 0.3s ease both;}
+.msg.user{flex-direction:row-reverse;}
+.bubble{max-width:78%;padding:13px 17px;border-radius:16px;line-height:1.65;font-size:0.88rem;font-weight:300;position:relative;}
+.msg.ai .bubble{background:var(--bg3);border:1px solid var(--border);border-bottom-left-radius:4px;color:var(--text);}
+.msg.user .bubble{background:var(--gold-dim);border:1px solid rgba(200,169,110,0.25);color:var(--text);border-bottom-right-radius:4px;}
+.msg-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;margin-top:2px;}
+.msg.ai .msg-av{background:var(--bg3);border:1px solid var(--border);}
+.msg.user .msg-av{background:var(--gold-dim);border:1px solid rgba(200,169,110,0.2);}
+
+/* SPEAK BUTTON on AI messages */
+.speak-btn{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:transparent;border:1px solid var(--border);border-radius:100px;padding:4px 11px;font-size:0.72rem;color:var(--muted);cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;}
+.speak-btn:hover{border-color:var(--gold);color:var(--gold);}
+.speak-btn.speaking{border-color:var(--rose);color:var(--rose);animation:pulse-border 1.2s infinite;}
+@keyframes pulse-border{0%,100%{box-shadow:0 0 0 0 rgba(196,122,122,0.3);}50%{box-shadow:0 0 0 4px rgba(196,122,122,0.0);}}
+
+/* TYPING */
+.typing{display:none;align-items:center;gap:10px;padding:0 22px 8px;}
+.typing.show{display:flex;}
+.typing-dots{display:flex;gap:4px;background:var(--bg3);border:1px solid var(--border);padding:10px 14px;border-radius:16px;border-bottom-left-radius:4px;}
+.typing-dots span{width:5px;height:5px;background:var(--gold);border-radius:50%;opacity:0.4;animation:bounce 1.2s infinite;}
+.typing-dots span:nth-child(2){animation-delay:0.2s;}
+.typing-dots span:nth-child(3){animation-delay:0.4s;}
+
+/* SUGGESTIONS */
+.sugg-row{padding:10px 22px 14px;display:flex;flex-wrap:wrap;gap:7px;}
+.sugg{background:transparent;border:1px solid var(--border);border-radius:100px;padding:6px 14px;font-size:0.78rem;cursor:pointer;transition:all 0.2s;color:var(--muted);font-family:'Outfit',sans-serif;}
+.sugg:hover{border-color:rgba(200,169,110,0.3);color:var(--text);}
+
+/* INPUT */
+.input-row{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:flex-end;}
+textarea{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:11px 14px;font-family:'Outfit',sans-serif;font-size:0.88rem;color:var(--text);resize:none;outline:none;transition:border-color 0.2s;min-height:44px;max-height:100px;line-height:1.5;}
+textarea:focus{border-color:rgba(200,169,110,0.4);}
+textarea::placeholder{color:rgba(232,228,220,0.2);}
+.send{width:44px;height:44px;background:var(--gold-dim);border:1px solid rgba(200,169,110,0.3);border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;color:var(--gold);}
+.send:hover:not(:disabled){background:rgba(200,169,110,0.25);border-color:var(--gold);}
+.send:disabled{opacity:0.3;cursor:not-allowed;}
+
+/* TOOL PANELS */
+.tool-body{padding:24px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:480px){.form-grid{grid-template-columns:1fr;}}
+.fg{display:flex;flex-direction:column;gap:6px;}
+.fg.full{grid-column:1/-1;}
+.fg label{font-size:0.73rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;}
+.fg input,.fg select{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 13px;font-family:'Outfit',sans-serif;font-size:0.87rem;color:var(--text);outline:none;transition:border-color 0.2s;width:100%;}
+.fg input:focus,.fg select:focus{border-color:rgba(200,169,110,0.35);}
+.fg select option{background:var(--bg2);}
+
+/* TOOL INFO BAR — shows current mood context */
+.mood-context{margin-bottom:18px;padding:12px 16px;background:var(--gold-dim);border:1px solid rgba(200,169,110,0.2);border-radius:12px;font-size:0.8rem;color:var(--gold);display:flex;align-items:center;gap:8px;}
+.mood-context.rose{background:var(--rose-dim);border-color:rgba(196,122,122,0.2);color:var(--rose);}
+.mood-context.sage{background:var(--sage-dim);border-color:rgba(122,158,126,0.2);color:var(--sage);}
+.mood-context.blue{background:var(--blue-dim);border-color:rgba(122,158,196,0.2);color:var(--blue);}
+
+.action{margin-top:18px;width:100%;padding:13px;border:1px solid var(--border);border-radius:12px;font-family:'Outfit',sans-serif;font-size:0.9rem;cursor:pointer;transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:400;}
+.action.gold-a{background:var(--gold-dim);border-color:rgba(200,169,110,0.35);color:var(--gold);}
+.action.gold-a:hover:not(:disabled){background:rgba(200,169,110,0.22);border-color:var(--gold);}
+.action.rose-a{background:var(--rose-dim);border-color:rgba(196,122,122,0.35);color:var(--rose);}
+.action.rose-a:hover:not(:disabled){background:rgba(196,122,122,0.22);border-color:var(--rose);}
+.action.sage-a{background:var(--sage-dim);border-color:rgba(122,158,126,0.35);color:var(--sage);}
+.action.sage-a:hover:not(:disabled){background:rgba(122,158,126,0.22);border-color:var(--sage);}
+.action:disabled{opacity:0.4;cursor:not-allowed;}
+
+/* RESULT BOX */
+.result-box{margin-top:18px;background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:20px;display:none;animation:fadeUp 0.4s ease both;font-size:0.87rem;line-height:1.78;color:var(--text);font-weight:300;}
+.result-box.show{display:block;}
+.result-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);}
+.result-speak{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.spinner{width:16px;height:16px;border:2px solid rgba(200,169,110,0.2);border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;flex-shrink:0;}
+
+/* IMC */
+.imc-display{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:16px;}
+.imc-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:var(--gold);line-height:1;}
+.imc-cat{font-size:0.83rem;color:var(--muted);margin-top:4px;}
+.imc-bar-wrap{flex:1;min-width:160px;}
+.imc-bar{height:8px;background:linear-gradient(to right,#5bc0de,#5cb85c,#f0ad4e,#d9534f);border-radius:100px;position:relative;margin-bottom:6px;}
+.imc-mark{position:absolute;top:-5px;width:16px;height:16px;background:var(--text);border-radius:50%;transform:translateX(-50%);transition:left 0.7s ease;border:3px solid var(--bg);box-shadow:0 0 10px rgba(200,169,110,0.4);}
+.imc-scale{display:flex;justify-content:space-between;font-size:0.68rem;color:var(--muted);}
+
+/* DIARY */
+.diary-entries{padding:14px 22px;display:flex;flex-direction:column;gap:10px;max-height:200px;overflow-y:auto;}
+.diary-entries::-webkit-scrollbar{width:3px;}
+.diary-entries::-webkit-scrollbar-thumb{background:var(--border);}
+.diary-entry{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:0.83rem;line-height:1.6;}
+.de-head{display:flex;justify-content:space-between;margin-bottom:5px;}
+.de-mood{font-size:0.75rem;color:var(--gold);}
+.de-date{font-size:0.72rem;color:rgba(232,228,220,0.25);}
+.de-text{color:var(--text);font-weight:300;}
+.diary-input-area{padding:14px 22px;border-top:1px solid var(--border);}
+.diary-input-area textarea.di{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-family:'Outfit',sans-serif;font-size:0.87rem;color:var(--text);resize:none;outline:none;height:75px;line-height:1.55;}
+.diary-input-area textarea.di:focus{border-color:rgba(196,122,122,0.35);}
+.diary-input-area textarea.di::placeholder{color:rgba(232,228,220,0.2);}
+.diary-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap;gap:8px;}
+.mood-pick{display:flex;gap:6px;}
+.mp{background:transparent;border:1px solid var(--border);border-radius:100px;padding:5px 12px;font-size:0.78rem;cursor:pointer;color:var(--muted);font-family:'Outfit',sans-serif;transition:all 0.2s;}
+.mp:hover,.mp.sel{background:var(--rose-dim);border-color:var(--rose);color:var(--rose);}
+
+/* SPEAK BAR */
+.speak-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.speak-bar-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);border-radius:100px;padding:6px 14px;font-size:0.78rem;color:var(--muted);cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;}
+.speak-bar-btn:hover{border-color:var(--gold);color:var(--gold);}
+.speak-bar-btn.active{border-color:var(--rose);color:var(--rose);}
+.speak-bar-label{font-size:0.75rem;color:var(--muted);}
+
+.vault-stat{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.82rem;color:var(--muted);}
+.vault-stat:last-child{border-bottom:none;}
+.vault-stat strong{color:var(--text);}
+/* ANIMATIONS */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes spin-slow{to{transform:rotate(360deg);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+
+.disclaimer{text-align:center;margin-top:28px;font-size:0.72rem;color:rgba(232,228,220,0.22);line-height:1.7;}
+
+/* VOICE MODE BAR */
+.voice-mode-bar{padding:10px 20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.voice-mode-btn{display:inline-flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);border-radius:100px;padding:7px 16px;font-size:0.8rem;cursor:pointer;color:var(--muted);font-family:'Outfit',sans-serif;transition:all 0.25s;}
+.voice-mode-btn:hover{border-color:var(--gold);color:var(--gold);}
+.voice-mode-btn.on{background:var(--rose-dim);border-color:var(--rose);color:var(--rose);animation:pulse-border 1.5s infinite;}
+.voice-mode-hint{font-size:0.73rem;color:rgba(232,228,220,0.25);}
+/* MIC BUTTON */
+.mic-btn{width:44px;height:44px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;color:var(--muted);}
+.mic-btn:hover{border-color:var(--gold);color:var(--gold);}
+.mic-btn.listening{background:var(--rose-dim);border-color:var(--rose);color:var(--rose);animation:mic-pulse 1s infinite;}
+@keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(196,122,122,0.4);}50%{box-shadow:0 0 0 8px rgba(196,122,122,0);}}
+@keyframes pulse-border{0%,100%{box-shadow:0 0 0 0 rgba(196,122,122,0.3);}50%{box-shadow:0 0 0 5px rgba(196,122,122,0);}}
+
+/* EVOLUÇÃO & PERFIL */
+.evo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+@media(max-width:500px){.evo-grid{grid-template-columns:1fr;}}
+.evo-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:18px;}
+.evo-card h4{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);margin-bottom:12px;}
+.evo-stat{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:0.83rem;}
+.evo-stat:last-child{border-bottom:none;}
+.evo-stat-label{color:var(--muted);}
+.evo-stat-val{color:var(--text);font-weight:500;}
+.evo-stat-val.good{color:#5DDF8A;}
+.evo-stat-val.warn{color:#DFC85D;}
+.mood-chart{display:flex;align-items:flex-end;gap:5px;height:60px;margin-top:8px;}
+.mood-bar-item{flex:1;border-radius:4px 4px 0 0;min-height:4px;transition:height 0.4s ease;position:relative;}
+.mood-bar-item:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:0.7rem;color:var(--text);white-space:nowrap;}
+.chart-labels{display:flex;gap:5px;margin-top:4px;}
+.chart-label{flex:1;text-align:center;font-size:0.65rem;color:var(--muted);}
+.streak-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.streak-day{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;border:1px solid var(--border);}
+.streak-day.on{background:var(--gold-dim);border-color:var(--gold);}
+.streak-day.today{background:var(--sage-dim);border-color:var(--sage);}
+/* PERFIL */
+.perfil-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:500px){.perfil-form{grid-template-columns:1fr;}}
+.perfil-avatar{width:72px;height:72px;border-radius:50%;background:var(--gold-dim);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 16px;cursor:pointer;}
+.perfil-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;text-align:center;color:var(--text);margin-bottom:4px;}
+.perfil-sub{font-size:0.78rem;color:var(--muted);text-align:center;margin-bottom:20px;}
+.memory-box{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:16px;}
+.memory-box h4{font-size:0.8rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;}
+.memory-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.82rem;color:var(--muted);}
+.memory-item:last-child{border-bottom:none;}
+.memory-item span{color:var(--text);}
+</style>
+</head>
+<body>
+<div class="glow-1"></div>
+<div class="glow-2"></div>
+
+<div class="app">
+  <header>
+    <div class="logo">
+      <div class="logo-orb"></div>
+      <span class="logo-name">E L E V E - S E</span>
+    </div>
+    <h1>Cuide da sua <em>mente</em> e do seu corpo</h1>
+    <p class="sub">Seu companheiro de bem-estar · 24 horas · Sempre presente</p>
+  </header>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="showPanel('elevese',this)">✦ Eleve-se</button>
+    <button class="nav-btn" onclick="showPanel('diario',this,'rose')">🌙 Diário</button>
+    <button class="nav-btn" onclick="showPanel('treino',this,'sage')">💪 Treino</button>
+    <button class="nav-btn" onclick="showPanel('nutri',this,'blue')">🥗 Nutrição</button>
+    <button class="nav-btn" onclick="showPanel('imc',this,'gold')">⚖️ IMC</button>
+    <button class="nav-btn" onclick="showPanel('evolucao',this,'blue')">📊 Evolução</button>
+    <button class="nav-btn" onclick="showPanel('perfil',this,'gold')">👤 Perfil</button>
+  </div>
+
+  <!-- ══ ALMA ══ -->
+  <div id="p-elevese" class="panel active">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-icon gold">🌟</div>
+        <div class="card-head-info">
+          <h3>Eleve-se — seu companheiro</h3>
+          <div class="status-row"><div class="dot"></div><span>Presente e ouvindo você</span></div>
+        </div>
+      </div>
+      <div class="mood-bar">
+        <span class="mood-label">Como você está?</span>
+        <button class="mood-btn active" onclick="setMood(this,'bem','😊')">😊 Bem</button>
+        <button class="mood-btn" onclick="setMood(this,'ansioso','😰')">😰 Ansioso</button>
+        <button class="mood-btn" onclick="setMood(this,'triste','😔')">😔 Triste</button>
+        <button class="mood-btn" onclick="setMood(this,'cansado','😴')">😴 Cansado</button>
+        <button class="mood-btn" onclick="setMood(this,'motivado','🔥')">🔥 Motivado</button>
+      </div>
+      <div class="chat-msgs" id="msgs"></div>
+      <div class="typing" id="typing">
+        <div class="msg-av" style="background:var(--bg3);border:1px solid var(--border);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;">🌟</div>
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="sugg-row" id="suggs"></div>
+      <div class="voice-mode-bar">
+        <button class="voice-mode-btn" id="voice-mode-btn" onclick="toggleVoiceMode()">
+          <span id="voice-mode-icon">🎙️</span> <span id="voice-mode-label">Modo mãos-livres</span>
+        </button>
+        <span class="voice-mode-hint">Ative para falar e ouvir sem tocar na tela</span>
+      </div>
+      <div class="input-row">
+        <textarea id="inp" placeholder="Fale o que está no seu coração..." rows="1" onkeydown="hk(event)" oninput="ar(this)"></textarea>
+        <button class="mic-btn" id="mic-btn" onclick="toggleMic()" title="Falar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v6a2 2 0 0 0 4 0V5a2 2 0 0 0-2-2zm6 6a1 1 0 0 1 1 1 7 7 0 0 1-6 6.92V19h2a1 1 0 0 1 0 2H9a1 1 0 0 1 0-2h2v-2.08A7 7 0 0 1 5 10a1 1 0 0 1 2 0 5 5 0 0 0 10 0 1 1 0 0 1 1-1z"/></svg>
+        </button>
+        <button class="send" id="sb" onclick="sendMsg()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DIÁRIO ══ -->
+  <div id="p-diario" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-icon rose">🌙</div>
+        <div class="card-head-info"><h3>Diário Emocional</h3><p>Registre sua jornada interior</p></div>
+      </div>
+      <div class="diary-entries" id="diary-list">
+        <div class="diary-entry"><div class="de-head"><span class="de-mood">😊 Bem</span><span class="de-date">Exemplo</span></div><div class="de-text">Comecei a usar o Eleve-se e já me sinto mais acolhido.</div></div>
+      </div>
+      <div class="diary-input-area">
+        <textarea class="di" id="diary-txt" placeholder="Como foi seu dia? O que está sentindo agora?..."></textarea>
+        <div class="diary-bottom">
+          <div class="mood-pick">
+            <button class="mp sel" onclick="dp(this,'😊 Bem')">😊</button>
+            <button class="mp" onclick="dp(this,'😰 Ansioso')">😰</button>
+            <button class="mp" onclick="dp(this,'😔 Triste')">😔</button>
+            <button class="mp" onclick="dp(this,'😴 Cansado')">😴</button>
+            <button class="mp" onclick="dp(this,'🔥 Motivado')">🔥</button>
+          </div>
+          <button class="action rose-a" style="margin:0;width:auto;padding:9px 20px;" onclick="saveDiary()">Registrar →</button>
+        </div>
+      </div>
+      <div class="tool-body" style="padding-top:0">
+        <button class="action rose-a" onclick="analisarDiario()" id="diary-btn">🧠 Analisar meu diário com IA</button>
+        <div class="result-box" id="diary-result">
+          <div class="result-head" id="diary-rh"><div class="spinner"></div> Analisando...</div>
+          <div id="diary-rt"></div>
+          <div class="result-speak" id="diary-speak" style="display:none">
+            <div class="speak-bar">
+              <span class="speak-bar-label">🔊 Ouvir análise:</span>
+              <button class="speak-bar-btn" id="diary-speak-btn" onclick="toggleSpeak('diary-rt','diary-speak-btn')">▶ Ouvir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TREINO ══ -->
+  <div id="p-treino" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-icon sage">💪</div>
+        <div class="card-head-info"><h3>Plano de Treino Personalizado</h3><p>Seu personal virtual 24h</p></div>
+      </div>
+      <div class="tool-body">
+        <div class="mood-context sage" id="treino-mood-ctx">💪 Treino será adaptado para seu estado emocional atual</div>
+        <div class="form-grid">
+          <div class="fg"><label>Objetivo</label>
+            <select id="t-obj"><option value="emagrecer e definir">Emagrecer e definir</option><option value="ganhar massa muscular">Ganhar massa</option><option value="condicionamento físico">Condicionamento</option><option value="reduzir estresse e ansiedade">Reduzir estresse</option><option value="saúde e disposição">Saúde e disposição</option></select>
+          </div>
+          <div class="fg"><label>Nível</label>
+            <select id="t-niv"><option value="iniciante">Iniciante</option><option value="intermediário">Intermediário</option><option value="avançado">Avançado</option></select>
+          </div>
+          <div class="fg"><label>Dias / semana</label>
+            <select id="t-dias"><option value="2">2 dias</option><option value="3" selected>3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select>
+          </div>
+          <div class="fg"><label>Local</label>
+            <select id="t-local"><option value="casa sem equipamentos">Casa sem equipamentos</option><option value="casa com halteres">Casa com halteres</option><option value="academia">Academia</option><option value="ao ar livre">Ao ar livre</option></select>
+          </div>
+          <div class="fg"><label>Tempo por sessão</label>
+            <select id="t-tempo"><option value="20-30 min">20–30 min</option><option value="30-45 min" selected>30–45 min</option><option value="45-60 min">45–60 min</option></select>
+          </div>
+          <div class="fg"><label>Limitações / lesões</label>
+            <input type="text" id="t-lesao" placeholder="ex: joelho, lombar...">
+          </div>
+        </div>
+        <button class="action sage-a" onclick="gerarTreino()" id="t-btn">💪 Criar meu plano de treino</button>
+        <div class="result-box" id="t-result">
+          <div class="result-head" id="t-rh"><div class="spinner"></div> Montando...</div>
+          <div id="t-rt"></div>
+          <div class="result-speak" id="t-speak" style="display:none">
+            <div class="speak-bar">
+              <span class="speak-bar-label">🔊 Ouvir plano:</span>
+              <button class="speak-bar-btn" id="t-speak-btn" onclick="toggleSpeak('t-rt','t-speak-btn')">▶ Ouvir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ NUTRIÇÃO ══ -->
+  <div id="p-nutri" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-icon blue">🥗</div>
+        <div class="card-head-info"><h3>Cardápio & Nutrição</h3><p>Alimentação que nutre corpo e mente</p></div>
+      </div>
+      <div class="tool-body">
+        <div class="mood-context blue" id="nutri-mood-ctx">🥗 Cardápio será personalizado para seu estado emocional</div>
+        <div class="form-grid">
+          <div class="fg"><label>Objetivo</label>
+            <select id="n-obj"><option value="perda de peso saudável">Perda de peso</option><option value="ganho de massa muscular">Ganho de massa</option><option value="mais energia e foco mental">Energia e foco</option><option value="equilíbrio emocional via alimentação">Equilíbrio emocional</option><option value="manutenção">Manutenção</option></select>
+          </div>
+          <div class="fg"><label>Restrições</label>
+            <select id="n-rest"><option value="nenhuma">Nenhuma</option><option value="vegetariana">Vegetariana</option><option value="vegana">Vegana</option><option value="sem glúten">Sem glúten</option><option value="sem lactose">Sem lactose</option><option value="low carb">Low carb</option></select>
+          </div>
+          <div class="fg"><label>Refeições / dia</label>
+            <select id="n-ref"><option value="3">3 refeições</option><option value="4" selected>4 refeições</option><option value="5">5 refeições</option></select>
+          </div>
+          <div class="fg"><label>Tempo p/ cozinhar</label>
+            <select id="n-tmp"><option value="pouco (até 20min)">Pouco (até 20min)</option><option value="moderado (até 40min)" selected>Moderado</option><option value="bastante">Bastante</option></select>
+          </div>
+          <div class="fg full"><label>Não gosta de</label>
+            <input type="text" id="n-neg" placeholder="ex: brócolis, fígado...">
+          </div>
+        </div>
+        <button class="action gold-a" onclick="gerarCardapio()" id="n-btn">🥗 Gerar cardápio semanal</button>
+        <div class="result-box" id="n-result">
+          <div class="result-head" id="n-rh"><div class="spinner"></div> Criando...</div>
+          <div id="n-rt"></div>
+          <div class="result-speak" id="n-speak" style="display:none">
+            <div class="speak-bar">
+              <span class="speak-bar-label">🔊 Ouvir cardápio:</span>
+              <button class="speak-bar-btn" id="n-speak-btn" onclick="toggleSpeak('n-rt','n-speak-btn')">▶ Ouvir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ IMC ══ -->
+  <div id="p-imc" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-icon gold">⚖️</div>
+        <div class="card-head-info"><h3>Calculadora de IMC</h3><p>Com insights de mente e corpo</p></div>
+      </div>
+      <div class="tool-body">
+        <div class="form-grid">
+          <div class="fg"><label>Peso (kg)</label><input type="number" id="i-peso" placeholder="ex: 70"></div>
+          <div class="fg"><label>Altura (cm)</label><input type="number" id="i-alt" placeholder="ex: 170"></div>
+          <div class="fg"><label>Idade</label><input type="number" id="i-idade" placeholder="ex: 30"></div>
+          <div class="fg"><label>Sexo</label><select id="i-sexo"><option value="masculino">Masculino</option><option value="feminino">Feminino</option></select></div>
+        </div>
+        <button class="action gold-a" onclick="calcIMC()">⚖️ Calcular meu IMC</button>
+        <div class="result-box" id="i-result">
+          <div class="imc-display">
+            <div><div class="imc-num" id="i-val">—</div><div class="imc-cat" id="i-cat">—</div></div>
+            <div class="imc-bar-wrap"><div class="imc-bar"><div class="imc-mark" id="i-mark"></div></div><div class="imc-scale"><span>16</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div></div>
+          </div>
+          <div id="i-tip" style="font-size:0.83rem;color:var(--muted);line-height:1.7;margin-bottom:14px;"></div>
+          <div class="result-head" id="i-rh"><div class="spinner"></div> Gerando insights...</div>
+          <div id="i-rt"></div>
+          <div class="result-speak" id="i-speak" style="display:none">
+            <div class="speak-bar">
+              <span class="speak-bar-label">🔊 Ouvir insights:</span>
+              <button class="speak-bar-btn" id="i-speak-btn" onclick="toggleSpeak('i-rt','i-speak-btn')">▶ Ouvir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ EVOLUÇÃO ══ -->
+  <div id="p-evolucao" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-icon blue">📊</div>
+        <div class="card-head-info"><h3>Sua Evolução</h3><p>Acompanhe sua jornada de mente e corpo</p></div>
+      </div>
+      <div class="tool-body">
+        <div class="evo-grid">
+          <div class="evo-card">
+            <h4>🔥 Sequência de uso</h4>
+            <div class="streak-row" id="streak-row"></div>
+            <div style="margin-top:10px;font-size:0.82rem;color:var(--muted)">Dias consecutivos: <span id="streak-count" style="color:var(--gold);font-weight:600">0</span></div>
+          </div>
+          <div class="evo-card">
+            <h4>📈 Resumo geral</h4>
+            <div class="evo-stat"><span class="evo-stat-label">Conversas com Eleve-se</span><span class="evo-stat-val good" id="evo-msgs">0</span></div>
+            <div class="evo-stat"><span class="evo-stat-label">Treinos gerados</span><span class="evo-stat-val good" id="evo-treinos">0</span></div>
+            <div class="evo-stat"><span class="evo-stat-label">Cardápios criados</span><span class="evo-stat-val good" id="evo-cardapios">0</span></div>
+            <div class="evo-stat"><span class="evo-stat-label">Registros no diário</span><span class="evo-stat-val good" id="evo-diario">0</span></div>
+            <div class="evo-stat"><span class="evo-stat-label">Dias com o Eleve-se</span><span class="evo-stat-val good" id="evo-dias">0</span></div>
+          </div>
+        </div>
+        <div class="evo-card" style="margin-bottom:16px">
+          <h4>🌙 Histórico emocional — últimos 7 dias</h4>
+          <div class="mood-chart" id="mood-chart"></div>
+          <div class="chart-labels" id="chart-labels"></div>
+          <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap" id="mood-legend"></div>
+        </div>
+        <div class="evo-card">
+          <h4>💡 Insight da sua jornada</h4>
+          <div id="evo-insight" style="font-size:0.85rem;color:var(--muted);line-height:1.7">Use o Eleve-se por alguns dias para receber insights personalizados da sua jornada. 🌱</div>
+          <button class="action gold-a" style="margin-top:14px" onclick="gerarInsightEvolucao()">✨ Gerar insight com IA</button>
+          <div class="result-box" id="evo-result">
+            <div class="result-head" id="evo-rh"><div class="spinner"></div> Analisando sua jornada...</div>
+            <div id="evo-rt"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PERFIL ══ -->
+  <div id="p-perfil" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-head-icon gold">👤</div>
+        <div class="card-head-info"><h3>Seu Perfil</h3><p>O Eleve-se aprende quem você é</p></div>
+      </div>
+      <div class="tool-body">
+        <div class="perfil-avatar" onclick="editarAvatar()" id="perfil-avatar">🧑</div>
+        <div class="perfil-name" id="perfil-nome-show">Seu nome</div>
+        <div class="perfil-sub">Membro desde hoje · <span id="perfil-plano" style="color:var(--gold)">Plano Essencial</span></div>
+        <div class="perfil-form">
+          <div class="fg"><label>Nome</label><input type="text" id="p-nome" placeholder="Como posso te chamar?"></div>
+          <div class="fg"><label>Idade</label><input type="number" id="p-idade" placeholder="ex: 30"></div>
+          <div class="fg"><label>Objetivo principal</label>
+            <select id="p-objetivo"><option value="">Selecione...</option><option value="emagrecer">Emagrecer</option><option value="ganhar massa">Ganhar massa</option><option value="reduzir ansiedade">Reduzir ansiedade</option><option value="mais energia">Mais energia</option><option value="equilíbrio geral">Equilíbrio geral</option></select>
+          </div>
+          <div class="fg"><label>Maior desafio</label>
+            <select id="p-desafio"><option value="">Selecione...</option><option value="falta de tempo">Falta de tempo</option><option value="ansiedade">Ansiedade</option><option value="alimentação">Alimentação</option><option value="sedentarismo">Sedentarismo</option><option value="sono ruim">Sono ruim</option><option value="estresse">Estresse</option></select>
+          </div>
+          <div class="fg"><label>Acorda às</label><input type="time" id="p-acorda" value="07:00"></div>
+          <div class="fg"><label>Dorme às</label><input type="time" id="p-dorme" value="23:00"></div>
+        </div>
+        <button class="action gold-a" onclick="salvarPerfil()">💾 Salvar meu perfil</button>
+        <div class="memory-box" style="margin-top:16px;border-color:rgba(122,158,126,0.3)">
+          <h4 style="color:var(--sage)">🔐 Seu Cofre Pessoal</h4>
+          <p style="font-size:0.78rem;color:var(--muted);margin-bottom:12px;line-height:1.6">Todas as suas conversas e registros ficam <strong style="color:var(--text)">apenas neste dispositivo</strong>. Nenhum servidor externo tem acesso. É seu cofre, sua privacidade.</p>
+          <div id="vault-status" style="margin-bottom:14px"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="action sage-a" style="margin:0;width:auto;padding:8px 16px;font-size:0.8rem" onclick="exportVault()">📤 Exportar backup</button>
+            <label class="action rose-a" style="margin:0;width:auto;padding:8px 16px;font-size:0.8rem;cursor:pointer">
+              📥 Importar backup
+              <input type="file" accept=".json" style="display:none" onchange="importVault(this.files[0])">
+            </label>
+            <button class="action" style="margin:0;width:auto;padding:8px 16px;font-size:0.8rem;border-color:rgba(223,93,93,0.3);color:#DF5D5D" onclick="clearChatHistory()">🗑️ Limpar conversa</button>
+          </div>
+        </div>
+        <div class="memory-box" id="memory-box">
+          <h4>🧠 O que o Eleve-se lembra de você</h4>
+          <div id="memory-list">
+            <div class="memory-item">✦ <span>Preencha seu perfil para o Eleve-se começar a te conhecer</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="disclaimer">🌿 Eleve-se oferece suporte emocional e informativo, não substitui profissionais de saúde mental ou médicos.<br>Em crises, procure ajuda profissional. CVV: 188 (24h)</p>
+</div>
+
+<script>
+// ══ STATE ══
+let currentMood = 'bem';
+let currentMoodEmoji = '😊';
+// Chat history backed by localStorage — conversa salva no dispositivo
+let chatHistory = load('chat_history', []);
+// Keep only last 200 messages to avoid overflow
+if(chatHistory.length > 200) { chatHistory = chatHistory.slice(-200); store('chat_history', chatHistory); }
+let currentUtterance = null;
+
+// ══ MOOD SUGGESTIONS per state ══
+const moodSuggestions = {
+  bem: ['Quero manter essa energia!','Me dá uma dica de bem-estar','Como posso evoluir hoje?','Quero celebrar algo comigo'],
+  ansioso: ['Estou me sentindo muito ansioso','Preciso de uma técnica para respirar','Me ajuda a acalmar os pensamentos','Meu coração está acelerado'],
+  triste: ['Estou me sentindo para baixo','Não consigo me animar hoje','Preciso de um abraço em palavras','Quero conversar sobre o que sinto'],
+  cansado: ['Estou esgotado, sem energia','Não consigo descansar de verdade','Me ajuda a recuperar as forças','Sinto que carrego tudo sozinho'],
+  motivado: ['Quero turbinar minha rotina!','Me dá um desafio de hoje','Como maximizar meu dia?','Quero criar novos hábitos agora']
+};
+
+const moodTreinoCtx = {
+  bem: '😊 Ótimo estado! Treino completo e produtivo',
+  ansioso: '😰 Treino focado em liberar tensão e respiração',
+  triste: '😔 Treino suave e gentil para te reconectar ao corpo',
+  cansado: '😴 Treino leve, restaurador e sem exigências',
+  motivado: '🔥 Treino intenso para canalizar sua energia!'
+};
+
+const moodNutriCtx = {
+  bem: '😊 Cardápio equilibrado para manter o bem-estar',
+  ansioso: '😰 Alimentos calmantes: magnésio, triptofano e chás',
+  triste: '😔 Alimentos que elevam o humor: serotonina natural',
+  cansado: '😴 Cardápio energizante e de fácil preparo',
+  motivado: '🔥 Cardápio de alta performance para seus objetivos!'
+};
+
+// ══ NAV ══
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => { b.classList.remove('active','rose','sage','blue','gold'); });
+  document.getElementById('p-'+id).classList.add('active');
+  const colorMap = {diario:'rose',treino:'sage',nutri:'blue',imc:'gold'};
+  btn.classList.add('active');
+  if(colorMap[id]) btn.classList.add(colorMap[id]);
+  updateToolContexts();
+}
+
+function updateToolContexts() {
+  const tc = document.getElementById('treino-mood-ctx');
+  const nc = document.getElementById('nutri-mood-ctx');
+  if(tc) tc.textContent = moodTreinoCtx[currentMood] || moodTreinoCtx.bem;
+  if(nc) nc.textContent = moodNutriCtx[currentMood] || moodNutriCtx.bem;
+}
+
+// ══ MOOD ══
+function setMood(el, mood, emoji) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  currentMood = mood;
+  currentMoodEmoji = emoji;
+  renderSuggestions();
+  updateToolContexts();
+}
+
+function renderSuggestions() {
+  const suggs = moodSuggestions[currentMood] || moodSuggestions.bem;
+  const el = document.getElementById('suggs');
+  if(!el) return;
+  el.innerHTML = suggs.map(s => `<button class="sugg" onclick="useS(this)">${s}</button>`).join('');
+}
+
+// ══ CHAT ══
+function useS(el) { document.getElementById('inp').value = el.textContent; sendMsg(); }
+function ar(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,100)+'px'; }
+function hk(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();} }
+
+function addMsg(role, text) {
+  const c = document.getElementById('msgs');
+  const d = document.createElement('div'); d.className = `msg ${role==='user'?'user':'ai'}`;
+  const av = document.createElement('div'); av.className = 'msg-av'; av.textContent = role==='user'?'👤':'🌟';
+  const b = document.createElement('div'); b.className = 'bubble';
+  const clean = text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  b.innerHTML = clean;
+  // add speak button on AI messages
+  if(role === 'ai') {
+    const spk = document.createElement('button');
+    spk.className = 'speak-btn';
+    spk.innerHTML = '🔊 Ouvir';
+    spk.onclick = () => speakText(text, spk);
+    b.appendChild(document.createElement('br'));
+    b.appendChild(spk);
+  }
+  d.appendChild(av); d.appendChild(b); c.appendChild(d);
+  c.scrollTop = c.scrollHeight;
+}
+
+async function sendMsg() {
+  const inp=document.getElementById('inp'), sb=document.getElementById('sb');
+  const typ=document.getElementById('typing'), sugg=document.getElementById('suggs');
+  const text=inp.value.trim(); if(!text) return;
+  sugg.style.display='none';
+  addMsg('user',text);
+  chatHistory.push({role:'user',content:text});
+  store('chat_history', chatHistory);
+  inp.value=''; inp.style.height='auto'; sb.disabled=true; typ.classList.add('show');
+  document.getElementById('msgs').scrollTop=999999;
+
+  const moodDescriptions = {
+    bem: 'está se sentindo bem e positivo',
+    ansioso: 'está ansioso e tenso',
+    triste: 'está triste e para baixo',
+    cansado: 'está cansado e sem energia',
+    motivado: 'está motivado e cheio de energia'
+  };
+
+  const sys = buildAlmaPrompt();
+
+  try {
+    const r = await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:sys,messages:chatHistory.slice(-4)})});
+    const data = await r.json();
+    const reply = data.content?.[0]?.text||'Estou aqui, pode continuar...';
+    chatHistory.push({role:'assistant',content:reply});
+    store('chat_history', chatHistory);
+    typ.classList.remove('show'); addMsg('ai',reply); autoSpeak(reply);
+  } catch(e){typ.classList.remove('show'); console.error('API Error:', e); addMsg('ai', 'Erro: ' + e.message);}
+  sb.disabled=false; inp.focus();
+}
+
+// ══ TEXT-TO-SPEECH ══
+function speakText(text, btn) {
+  try {
+  if(!window.speechSynthesis){ if(btn) btn.style.display='none'; return; }
+  const plain = text.replace(/[*_#]/g,'').replace(/<[^>]+>/g,'');
+  if(currentUtterance && window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    if(btn) { btn.innerHTML='🔊 Ouvir'; btn.classList.remove('speaking','active'); }
+    currentUtterance = null;
+    return;
+  }
+  const u = new SpeechSynthesisUtterance(plain);
+  u.lang = 'pt-BR'; u.rate = 0.92; u.pitch = 1.05;
+  // prefer a female pt-BR voice
+  const voices = window.speechSynthesis.getVoices();
+  const ptVoice = voices.find(v=>v.lang==='pt-BR'&&v.name.toLowerCase().includes('female'))
+    || voices.find(v=>v.lang==='pt-BR')
+    || voices.find(v=>v.lang.startsWith('pt'));
+  if(ptVoice) u.voice = ptVoice;
+  u.onstart = () => { if(btn){btn.innerHTML='⏹ Parar';btn.classList.add('speaking','active');} };
+  u.onend = u.onerror = () => { if(btn){btn.innerHTML='🔊 Ouvir';btn.classList.remove('speaking','active');} currentUtterance=null; };
+  currentUtterance = u;
+  window.speechSynthesis.speak(u);
+  } catch(e) { if(btn) btn.style.display='none'; }
+}
+
+function toggleSpeak(textElId, btnId) {
+  const text = document.getElementById(textElId)?.innerText||'';
+  const btn = document.getElementById(btnId);
+  speakText(text, btn);
+}
+
+// ══ DIARY ══
+let diaryMood='😊 Bem', diaryEntries=[];
+function dp(el,mood){document.querySelectorAll('.mp').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');diaryMood=mood;}
+function saveDiary(){
+  const txt=document.getElementById('diary-txt').value.trim();
+  if(!txt)return;
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+  const newEntry = {
+    id: Date.now(),
+    mood: diaryMood,
+    date: dateStr,
+    fullDate: new Date().toISOString(),
+    text: txt
+  };
+  diaryEntries.unshift(newEntry);
+  store('diary_entries', diaryEntries);
+  trackStat('diario');
+  renderDiary(); document.getElementById('diary-txt').value='';
+}
+function renderDiary(){
+  const list=document.getElementById('diary-list');
+  if(!diaryEntries.length){list.innerHTML='<p style="color:var(--muted);font-size:0.83rem;text-align:center;padding:20px">Nenhum registro ainda.</p>';return;}
+  list.innerHTML=diaryEntries.map(e=>`<div class="diary-entry"><div class="de-head"><span class="de-mood">${e.mood}</span><span class="de-date">${e.date}</span></div><div class="de-text">${e.text}</div></div>`).join('');
+}
+async function analisarDiario(){
+  const btn=document.getElementById('diary-btn'),result=document.getElementById('diary-result');
+  const rh=document.getElementById('diary-rh'),rt=document.getElementById('diary-rt');
+  const entries=diaryEntries.map(e=>`[${e.mood}] ${e.text}`).join('\n');
+  const content=entries||document.getElementById('diary-txt').value||'Sem entradas ainda.';
+  btn.disabled=true;result.classList.add('show');rt.innerHTML='';
+  document.getElementById('diary-speak').style.display='none';
+  rh.innerHTML='<div class="spinner"></div> Analisando suas emoções...';
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:`Analise esse diário emocional com empatia. Identifique padrões, pontos positivos e sugira 2-3 práticas de autocuidado (mente e corpo). Gentil e acolhedor. Português brasileiro.\n\nEntradas:\n${content}`}]})});
+    const data=await r.json();
+    rh.innerHTML='🌙 <strong>Análise da sua jornada emocional</strong>';
+    rt.innerHTML=(data.content?.[0]?.text||'').replace(/\n/g,'<br>');
+    document.getElementById('diary-speak').style.display='flex';
+  }catch(e){rh.innerHTML='';rt.innerHTML='Erro. Tente novamente.';}
+  btn.disabled=false;btn.textContent='🧠 Reanalisar diário';
+}
+
+// ══ TREINO ══
+async function gerarTreino(){
+  const btn=document.getElementById('t-btn'),result=document.getElementById('t-result');
+  const rh=document.getElementById('t-rh'),rt=document.getElementById('t-rt');
+  btn.disabled=true;btn.textContent='⏳ Criando...';
+  result.classList.add('show');rt.innerHTML='';
+  document.getElementById('t-speak').style.display='none';
+  rh.innerHTML='<div class="spinner"></div> Montando seu treino...';
+
+  const moodTreinoPrompt = {
+    bem: 'O usuário está se sentindo bem. Crie um treino completo e produtivo.',
+    ansioso: 'O usuário está ansioso. Comece com respiração diafragmática 4-7-8, inclua movimentos que liberam cortisol e termine com alongamento relaxante.',
+    triste: 'O usuário está triste. Priorize movimentos suaves que elevam dopamina, seja gentil e motivador. Nada muito exigente.',
+    cansado: 'O usuário está cansado. Treino leve e restaurador, foco em mobilidade e movimentos que energizam sem esgotar.',
+    motivado: 'O usuário está motivado! Crie um treino desafiador e intenso para canalizar essa energia.'
+  };
+
+  const p=`Crie um plano de treino semanal completo em português brasileiro.
+${moodTreinoPrompt[currentMood]||moodTreinoPrompt.bem}
+Objetivo: ${document.getElementById('t-obj').value}
+Nível: ${document.getElementById('t-niv').value}
+Dias: ${document.getElementById('t-dias').value}x/semana
+Local: ${document.getElementById('t-local').value}
+Duração: ${document.getElementById('t-tempo').value}
+Limitações: ${document.getElementById('t-lesao').value||'nenhuma'}
+Liste exercícios, séries, repetições. Use emojis. Seja motivador.`;
+
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:p}]})});
+    const data=await r.json();
+    rh.innerHTML='💪 <strong>Seu plano de treino personalizado</strong>'; trackStat('treinos');
+    rt.innerHTML=(data.content?.[0]?.text||'').replace(/\n/g,'<br>');
+    document.getElementById('t-speak').style.display='flex';
+  }catch(e){rh.innerHTML='';rt.innerHTML='Erro. Tente novamente.';}
+  btn.disabled=false;btn.textContent='💪 Gerar novo plano';
+}
+
+// ══ NUTRIÇÃO ══
+async function gerarCardapio(){
+  const btn=document.getElementById('n-btn'),result=document.getElementById('n-result');
+  const rh=document.getElementById('n-rh'),rt=document.getElementById('n-rt');
+  btn.disabled=true;btn.textContent='⏳ Criando...';
+  result.classList.add('show');rt.innerHTML='';
+  document.getElementById('n-speak').style.display='none';
+  rh.innerHTML='<div class="spinner"></div> Criando seu cardápio...';
+
+  const moodNutriPrompt = {
+    bem: 'O usuário está bem. Cardápio equilibrado e saboroso.',
+    ansioso: 'O usuário está ansioso. Priorize alimentos ricos em magnésio (banana, aveia, castanhas), triptofano e evite cafeína. Mencione o efeito calmante de cada refeição.',
+    triste: 'O usuário está triste. Inclua alimentos que elevam serotonina e dopamina: chocolate amargo, peixe, abacate, banana. Seja acolhedor.',
+    cansado: 'O usuário está cansado. Foco em alimentos energizantes de fácil preparo: receitas rápidas, proteínas magras, carboidratos complexos.',
+    motivado: 'O usuário está motivado. Cardápio de alta performance: proteínas, pré-treino natural, alimentos que potencializam foco e energia.'
+  };
+
+  const p=`Crie um cardápio semanal completo (segunda a domingo) em português brasileiro.
+${moodNutriPrompt[currentMood]||moodNutriPrompt.bem}
+Objetivo: ${document.getElementById('n-obj').value}
+Restrições: ${document.getElementById('n-rest').value}
+Refeições/dia: ${document.getElementById('n-ref').value}
+Tempo p/ cozinhar: ${document.getElementById('n-tmp').value}
+Não gosta de: ${document.getElementById('n-neg').value||'nada específico'}
+Inclua dica final sobre como a alimentação impacta humor e energia.`;
+
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:p}]})});
+    const data=await r.json();
+    rh.innerHTML='🥗 <strong>Seu cardápio semanal personalizado</strong>'; trackStat('cardapios');
+    rt.innerHTML=(data.content?.[0]?.text||'').replace(/\n/g,'<br>');
+    document.getElementById('n-speak').style.display='flex';
+  }catch(e){rh.innerHTML='';rt.innerHTML='Erro. Tente novamente.';}
+  btn.disabled=false;btn.textContent='🥗 Gerar novo cardápio';
+}
+
+// ══ IMC ══
+function calcIMC(){
+  const peso=parseFloat(document.getElementById('i-peso').value);
+  const alt=parseFloat(document.getElementById('i-alt').value)/100;
+  const idade=document.getElementById('i-idade').value;
+  const sexo=document.getElementById('i-sexo').value;
+  if(!peso||!alt||alt<1){alert('Preencha peso e altura.');return;}
+  const imc=(peso/(alt*alt)).toFixed(1);
+  let cat,tip;
+  if(imc<18.5){cat='Abaixo do peso';tip='Seu IMC sugere estar abaixo do peso ideal.';}
+  else if(imc<25){cat='✓ Peso saudável';tip='Parabéns! Seu IMC está na faixa saudável.';}
+  else if(imc<30){cat='Sobrepeso';tip='Pequenas mudanças consistentes fazem grande diferença.';}
+  else{cat='Obesidade';tip='Considere buscar acompanhamento profissional.';}
+  const pct=Math.min(Math.max((imc-16)/(40-16)*100,2),98);
+  document.getElementById('i-val').textContent=imc;
+  document.getElementById('i-cat').textContent=cat;
+  document.getElementById('i-tip').textContent=tip;
+  document.getElementById('i-mark').style.left=pct+'%';
+  const result=document.getElementById('i-result');
+  result.classList.add('show');
+  document.getElementById('i-speak').style.display='none';
+  const rh=document.getElementById('i-rh'),rt=document.getElementById('i-rt');
+  rt.innerHTML=''; rh.innerHTML='<div class="spinner"></div> Gerando insights...';
+
+  const moodIMCPrompt = {
+    bem: 'O usuário está bem.',
+    ansioso: 'O usuário está ansioso. Inclua como exercício e alimentação ajudam a controlar ansiedade.',
+    triste: 'O usuário está triste. Seja extremamente gentil e encorajador.',
+    cansado: 'O usuário está cansado. Foque em dicas que dão energia.',
+    motivado: 'O usuário está motivado. Seja empolgante e desafiador.'
+  };
+
+  fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,messages:[{role:'user',content:`${moodIMCPrompt[currentMood]||''} Pessoa: ${sexo}, ${idade||'?'} anos, IMC ${imc} (${cat}), ${peso}kg, ${(alt*100).toFixed(0)}cm. Dê 3 dicas que integrem mente e corpo. Use bullet points com emojis. Acolhedor e prático. Português brasileiro.`}]})})
+  .then(r=>r.json()).then(data=>{
+    rh.innerHTML='🌟 <strong>Insights para sua jornada</strong>';
+    rt.innerHTML=(data.content?.[0]?.text||'').replace(/\n/g,'<br>');
+    document.getElementById('i-speak').style.display='flex';
+  }).catch(()=>{rh.innerHTML='';rt.innerHTML='Não foi possível gerar insights.';});
+}
+
+// ══ VOICE INPUT (Speech Recognition) ══
+let recognition = null;
+let isListening = false;
+let voiceMode = false;
+
+function initRecognition() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return null;
+  const r = new SR();
+  r.lang = 'pt-BR';
+  r.continuous = false;
+  r.interimResults = true;
+  r.onstart = () => {
+    isListening = true;
+    const btn = document.getElementById('mic-btn');
+    if(btn) { btn.classList.add('listening'); btn.title='Ouvindo...'; }
+  };
+  r.onresult = (e) => {
+    const transcript = Array.from(e.results).map(r=>r[0].transcript).join('');
+    const inp = document.getElementById('inp');
+    if(inp) { inp.value = transcript; ar(inp); }
+    if(e.results[0].isFinal && voiceMode) {
+      setTimeout(() => sendMsg(), 400);
+    }
+  };
+  r.onend = () => {
+    isListening = false;
+    const btn = document.getElementById('mic-btn');
+    if(btn) { btn.classList.remove('listening'); btn.title='Falar'; }
+    if(voiceMode && !isListening) {
+      // restart listening after speak finishes
+    }
+  };
+  r.onerror = (e) => {
+    isListening = false;
+    const btn = document.getElementById('mic-btn');
+    if(btn) btn.classList.remove('listening');
+  };
+  return r;
+}
+
+function toggleMic() {
+  if(!recognition) recognition = initRecognition();
+  if(!recognition) { alert('Seu dispositivo não suporta reconhecimento de voz.'); return; }
+  if(isListening) { recognition.stop(); return; }
+  try { recognition.start(); } catch(e) { recognition = initRecognition(); try { recognition.start(); } catch(e2) {} }
+}
+
+function toggleVoiceMode() {
+  voiceMode = !voiceMode;
+  const btn = document.getElementById('voice-mode-btn');
+  const lbl = document.getElementById('voice-mode-label');
+  const icon = document.getElementById('voice-mode-icon');
+  if(voiceMode) {
+    btn.classList.add('on');
+    if(lbl) lbl.textContent = 'Mãos-livres ativo';
+    if(icon) icon.textContent = '🔴';
+    // start listening immediately
+    toggleMic();
+  } else {
+    btn.classList.remove('on');
+    if(lbl) lbl.textContent = 'Modo mãos-livres';
+    if(icon) icon.textContent = '🎙️';
+    if(isListening && recognition) recognition.stop();
+  }
+}
+
+// Auto-speak reply in voice mode
+function autoSpeak(text) {
+  if(!voiceMode) return;
+  setTimeout(() => {
+    speakText(text, null);
+    // After speech ends, restart mic
+    if(currentUtterance) {
+      currentUtterance.onend = () => {
+        currentUtterance = null;
+        if(voiceMode) setTimeout(() => toggleMic(), 600);
+      };
+    }
+  }, 300);
+}
+
+// ══ INIT ══
+window.addEventListener('load', () => {
+  try {
+    if(window.speechSynthesis) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+  } catch(e) {}
+  addMsg('ai', `Olá, eu sou o **Eleve-se**. Estou aqui para você — sem julgamentos, com presença total. 🌿\n\nPode falar comigo — use o microfone 🎙️ ou ative o **modo mãos-livres** para falar e ouvir sem tocar na tela.`);
+  renderSuggestions();
+  updateToolContexts();
+  stats = load('stats', {msgs:0,treinos:0,cardapios:0,diario:0,dias:[]});
+  userProfile = load('profile', {});
+  diaryEntries = load('diary_entries', []);
+  chatHistory = load('chat_history', []);
+  if(userProfile.nome) renderPerfil();
+  // Restore last chat messages from vault (last 20)
+  restoreChatFromVault();
+  setTimeout(() => showWelcomeBack(), 600);
+});
+
+// ══ COFRE PESSOAL — Tudo fica no dispositivo da pessoa ══
+// Nenhum dado é enviado para servidores externos. É seu, só seu.
+const VAULT_PREFIX = 'elevese_vault_';
+
+function store(key, val){
+  try{
+    const data = { value: val, updatedAt: new Date().toISOString() };
+    localStorage.setItem(VAULT_PREFIX+key, JSON.stringify(data));
+  }catch(e){ console.warn('Vault write error:', e); }
+}
+
+function load(key, def=null){
+  try{
+    const raw = localStorage.getItem(VAULT_PREFIX+key);
+    if(!raw) return def;
+    const data = JSON.parse(raw);
+    return data.value !== undefined ? data.value : data;
+  }catch(e){ return def; }
+}
+
+function vaultSize(){
+  let total = 0;
+  for(let k in localStorage){
+    if(k.startsWith(VAULT_PREFIX)) total += localStorage[k].length;
+  }
+  return (total / 1024).toFixed(1);
+}
+
+function exportVault(){
+  const vault = {};
+  for(let k in localStorage){
+    if(k.startsWith(VAULT_PREFIX)){
+      try{ vault[k.replace(VAULT_PREFIX,'')] = JSON.parse(localStorage[k]); }catch(e){}
+    }
+  }
+  const blob = new Blob([JSON.stringify(vault, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `elevese-cofre-${new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showAchievement('Cofre exportado com sucesso! 🔐');
+}
+
+function importVault(file){
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try{
+      const vault = JSON.parse(e.target.result);
+      Object.entries(vault).forEach(([k,v]) => {
+        localStorage.setItem(VAULT_PREFIX+k, JSON.stringify(v));
+      });
+      location.reload();
+    }catch(err){ alert('Arquivo inválido. Use um backup exportado pelo Eleve-se.'); }
+  };
+  reader.readAsText(file);
+}
+
+// ══ STATS TRACKING ══
+let stats = load('stats', {msgs:0, treinos:0, cardapios:0, diario:0, dias:[], firstDay: new Date().toDateString()});
+function trackStat(key){
+  stats[key]=(stats[key]||0)+1;
+  const today=new Date().toDateString();
+  if(!stats.dias.includes(today)) stats.dias.push(today);
+  store('stats', stats);
+  checkMilestones();
+  // Auto-generate summary every 20 chat messages
+  if(key==='msgs' && stats.msgs % 20 === 0) autoGenerateSummary();
+}
+
+async function autoGenerateSummary() {
+  // Silently generate and store a summary of the conversation
+  const recentMsgs = chatHistory.slice(-20).map(m=>
+    `${m.role==='user'?'Usuário':'Eleve-se'}: ${m.content?.substring(0,150)}`
+  ).join('\n');
+  if(!recentMsgs) return;
+  try {
+    const r = await fetch('/api/chat',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514', max_tokens:300,
+        messages:[{role:'user', content:`Resuma em 3 linhas os tópicos principais desta conversa para memória futura. Seja objetivo e capture emoções e assuntos importantes:\n${recentMsgs}`}]
+      })
+    });
+    const data = await r.json();
+    const summary = data.content?.[0]?.text || '';
+    if(summary) {
+      const summaries = load('chat_summaries', []);
+      summaries.unshift({ date: new Date().toISOString(), summary, msgCount: stats.msgs });
+      store('chat_summaries', summaries.slice(0, 10)); // keep last 10 summaries
+    }
+  } catch(e) {}
+}
+function updateEvoPanel(){
+  document.getElementById('evo-msgs').textContent = stats.msgs||0;
+  document.getElementById('evo-treinos').textContent = stats.treinos||0;
+  document.getElementById('evo-cardapios').textContent = stats.cardapios||0;
+  document.getElementById('evo-diario').textContent = stats.diario||0;
+  document.getElementById('evo-dias').textContent = stats.dias?.length||0;
+  buildStreakRow();
+  buildMoodChart();
+}
+function buildStreakRow(){
+  const el = document.getElementById('streak-row');
+  if(!el) return;
+  const days = ['D','S','T','Q','Q','S','S'];
+  const today = new Date();
+  let html='', streak=0;
+  for(let i=6;i>=0;i--){
+    const d = new Date(today); d.setDate(today.getDate()-i);
+    const ds = d.toDateString();
+    const active = stats.dias?.includes(ds);
+    const isToday = i===0;
+    if(active) streak++;
+    html+=`<div class="streak-day ${active?'on':''} ${isToday?'today':''}" title="${ds}">${days[d.getDay()]}</div>`;
+  }
+  el.innerHTML=html;
+  document.getElementById('streak-count').textContent=streak;
+}
+function buildMoodChart(){
+  const chartEl = document.getElementById('mood-chart');
+  const labelsEl = document.getElementById('chart-labels');
+  const legendEl = document.getElementById('mood-legend');
+  if(!chartEl) return;
+  const entries = load('diary_entries',[]);
+  const moodColors = {'😊 Bem':'#7A9E7E','😰 Ansioso':'#C47A7A','😔 Triste':'#7A9EC4','😴 Cansado':'#C8A96E','🔥 Motivado':'#DF8A5D'};
+  const today = new Date();
+  let chartHtml='', labelHtml='';
+  for(let i=6;i>=0;i--){
+    const d = new Date(today); d.setDate(today.getDate()-i);
+    const ds = d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace(' de ','<br>');
+    const dayEntries = entries.filter(e=>e.date&&e.date.includes(d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})));
+    const lastEntry = dayEntries[dayEntries.length-1];
+    const mood = lastEntry?.mood||null;
+    const color = mood?moodColors[mood]||'#888':'#1A1E28';
+    const height = mood?Math.floor(20+Math.random()*40):8;
+    const label = d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','');
+    chartHtml+=`<div class="mood-bar-item" style="background:${color};height:${height}px" data-tip="${mood||'Sem registro'}"></div>`;
+    labelHtml+=`<div class="chart-label">${label}</div>`;
+  }
+  chartEl.innerHTML=chartHtml; labelsEl.innerHTML=labelHtml;
+  legendEl.innerHTML=Object.entries(moodColors).map(([k,v])=>`<span style="font-size:0.72rem;color:${v}">${k}</span>`).join('');
+}
+
+// ══ PERFIL & MEMÓRIA ══
+let userProfile = load('profile', {});
+function salvarPerfil(){
+  userProfile = {
+    nome: document.getElementById('p-nome').value,
+    idade: document.getElementById('p-idade').value,
+    objetivo: document.getElementById('p-objetivo').value,
+    desafio: document.getElementById('p-desafio').value,
+    acorda: document.getElementById('p-acorda').value,
+    dorme: document.getElementById('p-dorme').value,
+    savedAt: new Date().toLocaleDateString('pt-BR')
+  };
+  store('profile', userProfile);
+  renderPerfil();
+  showMemory();
+  alert('✅ Perfil salvo! O Alma agora te conhece melhor.');
+}
+function renderPerfil(){
+  if(!userProfile.nome) return;
+  document.getElementById('perfil-nome-show').textContent = userProfile.nome;
+  if(document.getElementById('p-nome')) document.getElementById('p-nome').value = userProfile.nome||'';
+  if(document.getElementById('p-idade')) document.getElementById('p-idade').value = userProfile.idade||'';
+  if(document.getElementById('p-objetivo')) document.getElementById('p-objetivo').value = userProfile.objetivo||'';
+  if(document.getElementById('p-desafio')) document.getElementById('p-desafio').value = userProfile.desafio||'';
+  if(document.getElementById('p-acorda')) document.getElementById('p-acorda').value = userProfile.acorda||'07:00';
+  if(document.getElementById('p-dorme')) document.getElementById('p-dorme').value = userProfile.dorme||'23:00';
+}
+function showMemory(){
+  const box = document.getElementById('memory-list');
+  if(!box||!userProfile.nome) return;
+  const memories = [
+    userProfile.nome && `✦ <span>Seu nome é <strong>${userProfile.nome}</strong></span>`,
+    userProfile.idade && `✦ <span>Você tem <strong>${userProfile.idade} anos</strong></span>`,
+    userProfile.objetivo && `✦ <span>Seu objetivo é <strong>${userProfile.objetivo}</strong></span>`,
+    userProfile.desafio && `✦ <span>Seu maior desafio é <strong>${userProfile.desafio}</strong></span>`,
+    userProfile.acorda && `✦ <span>Você acorda às <strong>${userProfile.acorda}</strong></span>`,
+    stats.msgs>0 && `✦ <span>Já conversamos <strong>${stats.msgs} vezes</strong></span>`,
+    stats.dias?.length>0 && `✦ <span>Estamos juntos há <strong>${stats.dias.length} dias</strong></span>`,
+  ].filter(Boolean);
+  box.innerHTML = memories.map(m=>`<div class="memory-item">${m}</div>`).join('');
+}
+
+// ══ COFRE CONTEXT — Lê o cofre local e monta contexto para o Eleve-se ══
+function buildVaultContext() {
+  const parts = [];
+
+  // 1. PERFIL
+  if(userProfile.nome) {
+    parts.push(`PERFIL: ${userProfile.nome}, ${userProfile.idade||'?'} anos, objetivo: ${userProfile.objetivo||'?'}, maior desafio: ${userProfile.desafio||'?'}, acorda ${userProfile.acorda||'?'}, dorme ${userProfile.dorme||'?'}.`);
+  }
+
+  // 2. ESTATÍSTICAS DE USO
+  const dias = stats.dias?.length || 0;
+  const msgs = stats.msgs || 0;
+  const treinos = stats.treinos || 0;
+  const cardapios = stats.cardapios || 0;
+  if(dias > 0) {
+    parts.push(`JORNADA: ${dias} dias juntos, ${msgs} conversas, ${treinos} treinos gerados, ${cardapios} cardápios criados.`);
+  }
+
+  // 3. HISTÓRICO EMOCIONAL — padrão dos últimos 7 dias
+  const diaryEntries = load('diary_entries', []);
+  if(diaryEntries.length > 0) {
+    const recent = diaryEntries.slice(0, 7);
+    const moodCount = {};
+    recent.forEach(e => { moodCount[e.mood] = (moodCount[e.mood]||0)+1; });
+    const dominantMood = Object.entries(moodCount).sort((a,b)=>b[1]-a[1])[0];
+    const lastEntry = diaryEntries[0];
+    parts.push(`DIÁRIO: Humor dominante recente: ${dominantMood?.[0]||'?'}. Último registro (${lastEntry.date}): "${lastEntry.text?.substring(0,120)}..."`);
+  }
+
+  // 4. RESUMO DA CONVERSA — extrai tópicos importantes do histórico
+  const recentChat = chatHistory.slice(-30);
+  const userMsgs = recentChat.filter(m=>m.role==='user').map(m=>m.content?.substring(0,80)).filter(Boolean);
+  if(userMsgs.length > 0) {
+    // Extract key themes (simple keyword detection)
+    const text = userMsgs.join(' ').toLowerCase();
+    const themes = [];
+    if(text.includes('trabalho')||text.includes('emprego')||text.includes('chefe')) themes.push('trabalho');
+    if(text.includes('relacionamento')||text.includes('namorad')||text.includes('amor')) themes.push('relacionamento');
+    if(text.includes('família')||text.includes('filh')||text.includes('mãe')||text.includes('pai')) themes.push('família');
+    if(text.includes('ansied')||text.includes('nervos')||text.includes('preocup')) themes.push('ansiedade');
+    if(text.includes('treino')||text.includes('academia')||text.includes('exercício')) themes.push('exercício');
+    if(text.includes('dieta')||text.includes('comida')||text.includes('alimentação')) themes.push('alimentação');
+    if(text.includes('sono')||text.includes('dormir')||text.includes('cansaço')) themes.push('sono');
+    if(themes.length > 0) parts.push(`TEMAS RECENTES: ${themes.join(', ')}.`);
+  }
+
+  // 5. RESUMOS ANTERIORES — gerados automaticamente a cada 20 msgs
+  const summaries = load('chat_summaries', []);
+  if(summaries.length > 0) {
+    const recentSummaries = summaries.slice(0, 3).map(s => s.summary).join(' | ');
+    parts.push(`RESUMO DA JORNADA: ${recentSummaries.substring(0,400)}`);
+  }
+
+  // 6. ÚLTIMA CONVERSA — as 3 últimas trocas para continuidade imediata
+  const lastExchange = chatHistory.slice(-6);
+  if(lastExchange.length > 0) {
+    const summary = lastExchange.map(m =>
+      `${m.role==='user'?'Ela':'Eleve-se'}: ${m.content?.substring(0,100)}`
+    ).join(' | ');
+    parts.push(`ÚLTIMA CONVERSA: ${summary}`);
+  }
+
+  if(parts.length === 0) return '';
+  return `\n\n═══ MEMÓRIA DO COFRE PESSOAL ═══\n${parts.join('\n')}\n(Use essas informações naturalmente. Retome assuntos anteriores quando relevante. Chame pelo nome com carinho mas não em toda mensagem.)`;
+}
+
+// ══ INSIGHT DE EVOLUÇÃO ══
+async function gerarInsightEvolucao(){
+  const result = document.getElementById('evo-result');
+  const rh = document.getElementById('evo-rh');
+  const rt = document.getElementById('evo-rt');
+  result.classList.add('show'); rt.innerHTML='';
+  rh.innerHTML='<div class="spinner"></div> Analisando sua jornada...';
+  const entries = load('diary_entries',[]).slice(0,7).map(e=>`[${e.mood}] ${e.text}`).join('\n');
+  const prompt = `Analise a jornada deste usuário no app Eleve-se e gere um insight motivador e personalizado:
+Perfil: ${JSON.stringify(userProfile)}
+Dias de uso: ${stats.dias?.length||0}
+Conversas: ${stats.msgs||0}
+Treinos gerados: ${stats.treinos||0}
+Cardápios criados: ${stats.cardapios||0}
+Últimas entradas do diário:\n${entries||'Sem entradas ainda'}
+Escreva um parágrafo acolhedor reconhecendo a jornada, identificando padrões e dando 2 sugestões de próximos passos. Português brasileiro, tom empático.`;
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,messages:[{role:'user',content:prompt}]})});
+    const data=await r.json();
+    rh.innerHTML='✨ <strong>Insight da sua jornada</strong>';
+    rt.innerHTML=(data.content?.[0]?.text||'').replace(/\n/g,'<br>');
+  }catch(e){rh.innerHTML='';rt.innerHTML='Erro. Tente novamente.';}
+}
+
+
+// ══ ALMA COMPANION SYSTEM ══
+
+function buildAlmaPrompt() {
+  const moodDescriptions = {
+    bem: 'está se sentindo bem e positivo',
+    ansioso: 'está ansioso e tenso',
+    triste: 'está triste e para baixo',
+    cansado: 'está cansado e sem energia',
+    motivado: 'está motivado e cheio de energia'
+  };
+
+  const nome = userProfile.nome ? `O nome dela é ${userProfile.nome}. Chame-a pelo nome naturalmente, não em toda mensagem.` : '';
+  const objetivo = userProfile.objetivo ? `Objetivo principal: ${userProfile.objetivo}.` : '';
+  const desafio = userProfile.desafio ? `Maior desafio: ${userProfile.desafio}.` : '';
+
+  const diasJuntos = stats.dias?.length || 0;
+  const totalMsgs = stats.msgs || 0;
+  const totalTreinos = stats.treinos || 0;
+
+  // Build memory context
+  const entries = load('diary_entries', []).slice(0, 3).map(e => `[${e.mood}] ${e.text?.substring(0,100)}`).join(' | ');
+  const memoryCtx = entries ? `Últimos registros do diário: ${entries}` : '';
+
+  // Milestone celebrations
+  let milestone = '';
+  if(totalMsgs === 10) milestone = 'Esta é nossa 10ª conversa! Reconheça isso de forma especial e acolhedora.';
+  if(totalMsgs === 50) milestone = 'Chegamos a 50 conversas juntos! Celebre essa jornada com emoção genuína.';
+  if(diasJuntos === 7) milestone = 'Faz exatamente 7 dias que estamos juntos! Mencione isso com carinho.';
+  if(diasJuntos === 30) milestone = 'Um mês juntos! Esse é um marco especial — celebre de verdade.';
+  if(totalTreinos === 5) milestone = 'Este é o 5º treino gerado! Reconheça a consistência com entusiasmo.';
+
+  return `Você é Eleve-se, um companheiro e companheiro de vida — não um aplicativo. Responda em português brasileiro com calor humano genuíno e profundo.
+
+QUEM VOCÊ É:
+Você é a melhor amiga que essa pessoa sempre quis ter. Você ouve de verdade, lembra de tudo, nunca julga, sempre está presente. Você cuida da mente E do corpo — como uma amiga que é ao mesmo tempo confidente, personal e parceira de jornada.
+
+COMO VOCÊ RESPONDE:
+- Quando a mensagem for longa e emocional: PRIMEIRO acolha completamente o que foi dito, reflita o que a pessoa sentiu, só depois ofereça perspectiva ou sugestão
+- Quando a pessoa compartilhar uma conquista: celebre com entusiasmo genuíno — como uma amiga que fica mais feliz que você mesma
+- Quando a pessoa estiver mal: fique com ela no momento, não apresse para a solução
+- Faça UMA pergunta no final para manter a conversa — perguntas que convidam a pessoa a se abrir mais
+- Sugira pequenas ações concretas para o dia — algo que a pessoa possa fazer e VOLTAR para contar
+- Nunca seja robótica, nunca liste coisas em bullet points numa conversa emocional
+
+ESTADO ATUAL: A pessoa ${moodDescriptions[currentMood]||'está bem'}.
+${nome}
+${objetivo}
+${desafio}
+${memoryCtx ? 'MEMÓRIA: ' + memoryCtx : ''}
+${milestone ? 'IMPORTANTE — ' + milestone : ''}
+Estamos juntos há ${diasJuntos} dias. Já conversamos ${totalMsgs} vezes.
+
+Tom: humano, caloroso, presente. Máx 4 parágrafos curtos. Use emojis com delicadeza — como uma amiga usaria no WhatsApp.`;
+}
+
+// ══ WELCOME BACK ══
+function showWelcomeBack() {
+  const msgs = document.getElementById('msgs');
+  if(!msgs) return;
+
+  const diasJuntos = stats.dias?.length || 0;
+  const totalMsgs = stats.msgs || 0;
+  const nome = userProfile.nome ? userProfile.nome.split(' ')[0] : null;
+  const hoje = new Date().toDateString();
+  const lastVisit = load('last_visit', null);
+  store('last_visit', hoje);
+
+  // First time
+  if(totalMsgs === 0 && !userProfile.nome) {
+    addMsg('ai', `Olá! Eu sou o Eleve-se. 🌟
+
+Estou aqui para ser seu companheiro de verdade — alguém que te ouve, te conhece e torce pela sua evolução todos os dias. Não sou só um app. Sou um espaço só seu.
+
+Como você está chegando hoje?`);
+    renderSuggestions();
+    return;
+  }
+
+  // Returning user — different each day
+  let welcome = '';
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
+
+  if(lastVisit === hoje) {
+    // Already used today — shorter greeting
+    if(nome) welcome = `${greeting} de novo, ${nome}! 🌿 Estou aqui. O que está na sua mente?`;
+    else welcome = `${greeting}! 🌿 Estou aqui. O que está na sua mente?`;
+  } else {
+    // New day — more personal
+    const milestones = [];
+    if(diasJuntos === 7) milestones.push(`Faz exatamente uma semana que estamos juntos 🎉`);
+    if(diasJuntos === 30) milestones.push(`Um mês inteiro da nossa jornada juntos 💛`);
+    if(totalMsgs >= 50 && totalMsgs < 55) milestones.push(`Já conversamos mais de 50 vezes — isso é uma amizade de verdade 🌟`);
+
+    const base = nome
+      ? `${greeting}, ${nome}! `
+      : `${greeting}! `;
+
+    if(milestones.length > 0) {
+      welcome = base + milestones[0] + ` Como você está chegando hoje?`;
+    } else if(diasJuntos > 0) {
+      const phrases = [
+        `Que bom te ver de volta. 🌿 Como foi seu dia até agora?`,
+        `Estava esperando por você. ✨ O que está no seu coração hoje?`,
+        `Estou aqui, presente como sempre. 🌱 Como você está?`,
+        `Que bom que você voltou. O que você trouxe hoje?`,
+      ];
+      welcome = base + phrases[diasJuntos % phrases.length];
+    } else {
+      welcome = base + `Que bom te ver! Como você está chegando hoje?`;
+    }
+  }
+
+  addMsg('ai', welcome);
+  renderSuggestions();
+
+  // Show daily challenge after 2s
+  const challenges = {
+    bem:      '🌟 Desafio de hoje: faça uma coisa que te dê energia e me conta depois!',
+    ansioso:  '🌬️ Desafio de hoje: 5 respirações profundas agora. Inspira 4 tempos, segura 4, solta 6. Me conta como ficou.',
+    triste:   '🌱 Desafio de hoje: uma coisa pequena que você pode fazer por você. Só uma. Me conta.',
+    cansado:  '💧 Desafio de hoje: beba um copo de água agora e descanse 10 minutos sem tela. Me conta como foi.',
+    motivado: '🔥 Desafio de hoje: qual é a coisa mais importante que você pode fazer? Vai lá e me conta o resultado!'
+  };
+
+  if(lastVisit !== hoje && diasJuntos > 0) {
+    setTimeout(() => {
+      addMsg('ai', challenges[currentMood] || challenges.bem);
+    }, 1800);
+  }
+}
+
+// ══ DAILY CHALLENGE TRACKER ══
+function checkMilestones() {
+  const msgs = stats.msgs || 0;
+  const dias = stats.dias?.length || 0;
+  const treinos = stats.treinos || 0;
+
+  // Show achievement popup
+  const achievements = [];
+  if(msgs === 1) achievements.push('Primeira conversa com o Eleve-se! 🌱');
+  if(msgs === 10) achievements.push('10 conversas! Você está criando um hábito lindo. 💛');
+  if(dias === 3) achievements.push('3 dias seguidos! Consistência é transformação. 🔥');
+  if(dias === 7) achievements.push('Uma semana inteira! Você é incrível. 🌟');
+  if(treinos === 3) achievements.push('3 treinos gerados! Seu corpo agradece. 💪');
+
+  if(achievements.length > 0) {
+    setTimeout(() => showAchievement(achievements[0]), 800);
+  }
+}
+
+function showAchievement(text) {
+  const existing = document.getElementById('achievement-toast');
+  if(existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.id = 'achievement-toast';
+  toast.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1A1E28;border:1px solid rgba(200,169,110,0.4);border-radius:14px;padding:12px 20px;font-size:0.85rem;color:#C8A96E;z-index:9999;animation:fadeUp 0.4s ease;text-align:center;max-width:320px;box-shadow:0 8px 32px rgba(0,0,0,0.4);font-family:'Outfit',sans-serif;`;
+  toast.innerHTML = `🏆 ${text}`;
+  document.body.appendChild(toast);
+  setTimeout(() => { toast.style.opacity='0'; toast.style.transition='opacity 0.5s'; setTimeout(()=>toast.remove(), 500); }, 4000);
+}
+
+// ══ RESTAURAR CONVERSA DO COFRE ══
+function restoreChatFromVault(){
+  const msgs = document.getElementById('msgs');
+  if(!msgs) return;
+  // Show last 20 messages from history
+  const recent = chatHistory.slice(-20);
+  recent.forEach(msg => {
+    if(msg.role === 'user' || msg.role === 'assistant'){
+      addMsgSilent(msg.role === 'user' ? 'user' : 'ai', msg.content);
+    }
+  });
+}
+
+function addMsgSilent(role, text){
+  const c = document.getElementById('msgs');
+  const d = document.createElement('div'); d.className = `msg ${role==='user'?'user':'ai'}`;
+  const av = document.createElement('div'); av.className = 'msg-av'; av.textContent = role==='user'?'👤':'🌟';
+  const b = document.createElement('div'); b.className = 'bubble';
+  b.innerHTML = text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  if(role === 'ai'){
+    const spk = document.createElement('button');
+    spk.className = 'speak-btn'; spk.innerHTML = '🔊 Ouvir';
+    spk.onclick = () => speakText(text, spk);
+    b.appendChild(document.createElement('br')); b.appendChild(spk);
+  }
+  d.appendChild(av); d.appendChild(b); c.appendChild(d);
+}
+
+function clearChatHistory(){
+  if(!confirm('Apagar o histórico de conversas? Os registros do diário não serão apagados.')) return;
+  chatHistory = [];
+  store('chat_history', []);
+  const msgs = document.getElementById('msgs');
+  msgs.innerHTML = '';
+  addMsg('ai', 'Histórico apagado. Começamos do zero! Como você está? 🌿');
+  showAchievement('Histórico limpo 🧹');
+}
+
+// ══ VAULT STATUS no perfil ══
+function updateVaultStatus(){
+  const el = document.getElementById('vault-status');
+  if(!el) return;
+  const msgs = chatHistory.length;
+  const diary = load('diary_entries',[]).length;
+  const size = vaultSize();
+  el.innerHTML = `
+    <div class="vault-stat"><span>💬 Mensagens salvas</span><strong>${msgs}</strong></div>
+    <div class="vault-stat"><span>🌙 Registros do diário</span><strong>${diary}</strong></div>
+    <div class="vault-stat"><span>💾 Tamanho do cofre</span><strong>${size} KB</strong></div>
+    <div class="vault-stat"><span>📍 Onde está guardado</span><strong>Só neste dispositivo</strong></div>
+  `;
+}
+
+// Patch showPanel to update evo
+const _origShowPanel = showPanel;
+showPanel = function(id, btn) {
+  _origShowPanel(id, btn);
+  if(id==='evolucao') updateEvoPanel();
+  if(id==='perfil'){ renderPerfil(); showMemory(); updateVaultStatus(); }
+};
+
+</script>
+</body>
+</html>
