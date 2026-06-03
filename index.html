@@ -660,7 +660,7 @@ async function sendMsg() {
 
   try {
     const r = await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:sys,messages:chatHistory.slice(-4)})});
+    body:JSON.stringify({model:'claude-haiku-4-5',max_tokens:1000,system:sys,messages:chatHistory.slice(-4)})});
     const data = await r.json();
     const reply = data.content?.[0]?.text||'Estou aqui, pode continuar...';
     chatHistory.push({role:'assistant',content:reply});
@@ -737,7 +737,7 @@ async function analisarDiario(){
   rh.innerHTML='<div class="spinner"></div> Analisando suas emoções...';
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:`Analise esse diário emocional com empatia. Identifique padrões, pontos positivos e sugira 2-3 práticas de autocuidado (mente e corpo). Gentil e acolhedor. Português brasileiro.\n\nEntradas:\n${content}`}]})});
+    body:JSON.stringify({model:'claude-haiku-4-5',max_tokens:1000,messages:[{role:'user',content:`Analise esse diário emocional com empatia. Identifique padrões, pontos positivos e sugira 2-3 práticas de autocuidado (mente e corpo). Gentil e acolhedor. Português brasileiro.\n\nEntradas:\n${content}`}]})});
     const data=await r.json();
     rh.innerHTML='🌙 <strong>Análise da sua jornada emocional</strong>';
     rt.innerHTML=(data.content?.[0]?.text||'').replace(/\n/g,'<br>');
@@ -775,7 +775,7 @@ Liste exercícios, séries, repetições. Use emojis. Seja motivador.`;
 
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:p}]})});
+    body:JSON.stringify({model:'claude-haiku-4-5',max_tokens:1000,messages:[{role:'user',content:p}]})});
     const data=await r.json();
     rh.innerHTML='💪 <strong>Seu plano de treino personalizado</strong>'; trackStat('treinos');
     rt.innerHTML=(data.content?.[0]?.text||'').replace(/\n/g,'<br>');
@@ -812,7 +812,7 @@ Inclua dica final sobre como a alimentação impacta humor e energia.`;
 
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:p}]})});
+    body:JSON.stringify({model:'claude-haiku-4-5',max_tokens:1000,messages:[{role:'user',content:p}]})});
     const data=await r.json();
     rh.innerHTML='🥗 <strong>Seu cardápio semanal personalizado</strong>'; trackStat('cardapios');
     rt.innerHTML=(data.content?.[0]?.text||'').replace(/\n/g,'<br>');
@@ -854,7 +854,7 @@ function calcIMC(){
   };
 
   fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,messages:[{role:'user',content:`${moodIMCPrompt[currentMood]||''} Pessoa: ${sexo}, ${idade||'?'} anos, IMC ${imc} (${cat}), ${peso}kg, ${(alt*100).toFixed(0)}cm. Dê 3 dicas que integrem mente e corpo. Use bullet points com emojis. Acolhedor e prático. Português brasileiro.`}]})})
+  body:JSON.stringify({model:'claude-haiku-4-5',max_tokens:800,messages:[{role:'user',content:`${moodIMCPrompt[currentMood]||''} Pessoa: ${sexo}, ${idade||'?'} anos, IMC ${imc} (${cat}), ${peso}kg, ${(alt*100).toFixed(0)}cm. Dê 3 dicas que integrem mente e corpo. Use bullet points com emojis. Acolhedor e prático. Português brasileiro.`}]})})
   .then(r=>r.json()).then(data=>{
     rh.innerHTML='🌟 <strong>Insights para sua jornada</strong>';
     rt.innerHTML=(data.content?.[0]?.text||'').replace(/\n/g,'<br>');
@@ -1046,7 +1046,7 @@ async function autoGenerateSummary() {
     const r = await fetch('/api/chat',{
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({
-        model:'claude-sonnet-4-20250514', max_tokens:300,
+        model:'claude-haiku-4-5', max_tokens:300,
         messages:[{role:'user', content:`Resuma em 3 linhas os tópicos principais desta conversa para memória futura. Seja objetivo e capture emoções e assuntos importantes:\n${recentMsgs}`}]
       })
     });
@@ -1236,7 +1236,7 @@ Cardápios criados: ${stats.cardapios||0}
 Escreva um parágrafo acolhedor reconhecendo a jornada, identificando padrões e dando 2 sugestões de próximos passos. Português brasileiro, tom empático.`;
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,messages:[{role:'user',content:prompt}]})});
+    body:JSON.stringify({model:'claude-haiku-4-5',max_tokens:800,messages:[{role:'user',content:prompt}]})});
     const data=await r.json();
     rh.innerHTML='✨ <strong>Insight da sua jornada</strong>';
     rt.innerHTML=(data.content?.[0]?.text||'').replace(/\n/g,'<br>');
